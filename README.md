@@ -123,3 +123,9 @@ bash publish.sh
 ```
 
 The script stops if the repository or a local Git checkout already exists. If a network failure leaves a partially completed publish, inspect the local Git state and remote repository before retrying. A private database export must never be added to the repository.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
