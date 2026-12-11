@@ -4,6 +4,17 @@
 
 A local IT support workspace for recording issues, troubleshooting notes, status changes, and resolutions. Python standard library + SQLite + a responsive HTML/CSS/JavaScript interface. 
 
+## Contents
+
+- [Run without installing dependencies](#run-without-installing-dependencies)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Optional Docker setup](#optional-docker-setup)
+- [Data and access boundaries](#data-and-access-boundaries)
+- [Test](#test)
+- [Demonstration script](#demonstration-script)
+- [Publish to GitHub](#publish-to-github)
+
 ## Run without installing dependencies
 
 Requires Python 3.11 or newer.
