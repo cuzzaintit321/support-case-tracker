@@ -80,7 +80,7 @@ The container runs as an unprivileged user. Its root filesystem is read-only; SQ
 
 ## Data and access boundaries
 
-This is a single-user local demonstration, without login, TLS, role-based access, edit conflict detection, or a compliance-grade audit trail. History can be modified by anyone with database access. Do not publish it as a real help desk or enter passwords, tokens, medical information, or real customer details.
+This is a single-user local workspace. Its supported deployment is loopback-only, without login, TLS, role-based access, edit conflict detection, or a compliance-grade audit trail. History can be modified by anyone with database access. Do not publish it as a real help desk or enter passwords, tokens, medical information, or real customer details.
 
 The default listener binds to localhost. `--host` exists for container use; avoid exposing a host listener on all interfaces. Other local processes can access the application. For remote viewing use an SSH tunnel rather than a public listener:
 
@@ -101,7 +101,7 @@ Node is optional for the JavaScript syntax check, not needed to run the app. Nin
 
 With a running instance, `python3 smoke_test.py` exercises the complete case lifecycle over HTTP and export. It leaves one labeled resolved test case in the selected instance; do not point it at a real support database.
 
-Docker startup and visual browser testing must be tracked separately from unit/HTTP tests. The preparation environment lacks Docker and an installed Chromium executable; neither end-to-end container operation nor visual layout has been verified here. The included GitHub Actions job performs tests and optional Compose smoke checks after publication; inspect its actual result before calling CI successful.
+See [GitHub Actions](https://github.com/cuzzaintit321/support-case-tracker/actions) for automated test and container-check results. Visual browser acceptance is a separate check.
 
 ## Demonstration script
 
@@ -116,7 +116,7 @@ These exercises demonstrate the tracker, not proof of a real customer incident. 
 
 ## Publish to GitHub
 
-The included publishing script creates **public** repository `cuzzaintit321/support-case-tracker`, commits the project files, and pushes them using the already authenticated GitHub CLI. Review the files first; local database files and exports are ignored. No software license has been chosen on your behalf.
+The included publishing script creates **public** repository `cuzzaintit321/support-case-tracker`, commits the project files, and pushes them using the already authenticated GitHub CLI. Review the files first; local database files and exports are ignored. The repository includes a proprietary [LICENSE](LICENSE).
 
 ```bash
 bash publish.sh
