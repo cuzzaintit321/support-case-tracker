@@ -157,6 +157,15 @@ class Store:
 
 def handler_for(store):
     class Handler(BaseHTTPRequestHandler):
+        timeout = 10
+
+        def trusted_host(self):
+            port = self.server.server_port
+            if self.headers.get('Host', '') not in {f'127.0.0.1:{port}', f'localhost:{port}', 'localhost', '127.0.0.1'}:
+                self.reply(403, {'error': 'Invalid Host'})
+                return False
+            return True
+
         def reply(self, code, value, content_type='application/json; charset=utf-8', download=False):
             data = value if isinstance(value, bytes) else json.dumps(value).encode()
             self.send_response(code)
@@ -164,6 +173,8 @@ def handler_for(store):
             self.send_header('Content-Length', str(len(data)))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('X-Frame-Options', 'DENY')
+            self.send_header('Referrer-Policy', 'no-referrer')
             self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'")
             if download:
                 self.send_header('Content-Disposition', 'attachment; filename="support-cases.json"')
@@ -171,6 +182,8 @@ def handler_for(store):
             self.wfile.write(data)
 
         def do_GET(self):
+            if not self.trusted_host():
+                return
             parsed = urlsplit(self.path)
             path = parsed.path
             try:
@@ -199,6 +212,8 @@ def handler_for(store):
                 self.reply(503, {'error': 'Storage unavailable'})
 
         def do_POST(self):
+            if not self.trusted_host():
+                return
             self.connection.settimeout(5)
             # JSON content-type requirement and absent CORS prevent ordinary cross-origin form writes.
             if self.headers.get('Content-Type', '').split(';')[0].strip() != 'application/json':
