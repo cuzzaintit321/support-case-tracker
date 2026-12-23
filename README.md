@@ -1,8 +1,22 @@
 # Support Case Tracker
 
+[![Automated checks](https://github.com/cuzzaintit321/support-case-tracker/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/support-case-tracker/actions/workflows/checks.yml)
+
 ![support-case-tracker project banner](docs/project-banner.webp)
 
 A local IT support workspace for recording issues, troubleshooting notes, status changes, and resolutions. Python standard library + SQLite + a responsive HTML/CSS/JavaScript interface. 
+
+## Engineering overview
+
+A local IT service management workflow pairing a dependency-light Python HTTP service and SQLite persistence with a browser interface. Cases, troubleshooting history and resolution records provide an auditable record without requiring a third-party helpdesk.
+
+**Source map**
+
+- [`server.py`](server.py) — Local API and persistence.
+- [`app.js`](app.js) — Browser interaction.
+- [`compose.yaml`](compose.yaml) — Optional container configuration.
+- [`smoke_test.py`](smoke_test.py) — Integration check.
+- [`tests`](tests) — Regression suite.
 
 ## Contents
 
