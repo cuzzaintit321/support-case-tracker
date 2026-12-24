@@ -1,5 +1,7 @@
 # Support Case Tracker
 
+[![checks](https://github.com/cuzzaintit321/support-case-tracker/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/support-case-tracker/actions/workflows/checks.yml)
+
 ![support-case-tracker project banner](docs/project-banner.webp)
 
 A local IT support workspace for recording issues, troubleshooting notes, status changes, and resolutions. Python standard library + SQLite + a responsive HTML/CSS/JavaScript interface. 
@@ -7,11 +9,13 @@ A local IT support workspace for recording issues, troubleshooting notes, status
 ## Contents
 
 - [Run without installing dependencies](#run-without-installing-dependencies)
+- [Configuration](#configuration)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Optional Docker setup](#optional-docker-setup)
 - [Data and access boundaries](#data-and-access-boundaries)
 - [Test](#test)
+- [Documentation](#documentation)
 - [Demonstration script](#demonstration-script)
 - [Publish to GitHub](#publish-to-github)
 
@@ -32,6 +36,18 @@ python3 server.py --db "$HOME/.local/share/support-case-tracker/cases.sqlite3"
 ```
 
 No real customer data is required. The empty-state button loads three **fictional** examples through the same API used for normal cases. It can create duplicates if clicked again after a reload; it is an explicit demo action rather than an automatic seeder.
+
+## Configuration
+
+Optional environment variables are documented in [`.env.example`](.env.example); CLI flags (`--host`, `--port`, `--db`, `--rate-limit`) override environment values:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `TRACKER_HOST` | `127.0.0.1` | Listener bind address |
+| `TRACKER_PORT` | `8777` | TCP listen port (`0` selects an ephemeral port) |
+| `TRACKER_DB` | `data/cases.sqlite3` | Path to the SQLite database file |
+| `TRACKER_LOG_LEVEL` | `INFO` | Logging level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) |
+| `TRACKER_RATE_LIMIT_PER_MIN` | `600` | Maximum `POST` requests per minute per client IP (`0` disables) |
 
 ## Features
 
@@ -93,15 +109,22 @@ JSON export has no import command and is not an automatic recovery system. For a
 ## Test
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -W error::ResourceWarning -m unittest discover -s tests -v
 node --check app.js
 ```
 
-Node is optional for the JavaScript syntax check, not needed to run the app. Nine automated tests run against a real temporary SQLite database and a real HTTP server. They cover case/note/resolution flow, validation and rollback, search/filter behavior, SQL injection-shaped input, persistence, JSON export, missing records, restricted file serving, reopening history, and storage health failure.
+Node is optional for the JavaScript syntax check, not needed to run the app. Sixteen automated tests run against a real temporary SQLite database and a real HTTP server. They cover case/note/resolution flow, validation and rollback, search/filter behavior, SQL injection-shaped input, persistence, JSON export, missing records, restricted file serving, `Host`/`Origin`/`Sec-Fetch-Site` enforcement, rate limiting, concurrent writes, `SIGTERM` shutdown, reopening history, and storage health failure.
 
 With a running instance, `python3 smoke_test.py` exercises the complete case lifecycle over HTTP and export. It leaves one labeled resolved test case in the selected instance; do not point it at a real support database.
 
-See [GitHub Actions](https://github.com/cuzzaintit321/support-case-tracker/actions) for automated test and container-check results. Visual browser acceptance is a separate check.
+See [GitHub Actions](https://github.com/cuzzaintit321/support-case-tracker/actions) for automated `ruff`, `bandit`, unit test, and disposable container-smoke check results. Visual browser acceptance is a separate check.
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Security Policy](SECURITY.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
 ## Demonstration script
 
