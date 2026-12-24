@@ -1,9 +1,17 @@
 .git
 .github
+.ruff_cache
+.ruff.toml
+.venv
 __pycache__
 tests
+docs
 data
+*.md
 *.sqlite3*
 *.json
 *.log
 .env
+.env.*
+publish.sh
+smoke_test.py
